@@ -1,39 +1,39 @@
-/* Tema Base / Freela Mode (Clean, Branco & Azul) */
+/* Freela: azul profundo e luz fria para uma presença profissional e marcante. */
 :root,
 [data-theme="freela"] {
-  color-scheme: light;
+  color-scheme: dark;
   --font-sans: "DM Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
   --font-serif: "DM Serif Display", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --bg-page: #F8FAFC;
-  --bg-surface: #FFFFFF;
-  --bg-surface-alt: #F1F5F9;
-  --bg-header: rgba(248, 250, 252, 0.84);
-  --bg-overlay: rgba(15, 23, 42, 0.65);
+  --bg-page: #08101E;
+  --bg-surface: #101B2D;
+  --bg-surface-alt: #18263B;
+  --bg-header: rgba(8, 16, 30, 0.9);
+  --bg-overlay: rgba(3, 6, 12, 0.82);
 
-  --border-subtle: #E2E8F0;
-  --border-strong: #CBD5E1;
+  --border-subtle: rgba(173, 190, 218, 0.2);
+  --border-strong: rgba(145, 185, 255, 0.42);
 
-  --text-primary: #0F172A;
-  --text-secondary: #475569;
-  --text-muted: #64748B;
+  --text-primary: #F3F6FB;
+  --text-secondary: #CBD4E2;
+  --text-muted: #AEBACD;
 
-  --accent-primary: #2563EB;   /* Azul principal (contrast 5.17:1 on white) */
-  --accent-secondary: #0284C7; /* Azul de apoio com melhor contraste */
-  --accent-badge: #D97706;     /* Âmbar acessível */
+  --accent-primary: #91B9FF;
+  --accent-secondary: #F0C46A;
+  --accent-badge: #F0C46A;
 
-  --accent-cta-bg: #2563EB;
-  --accent-cta-hover: #1D4ED8;
+  --accent-cta-bg: #2D61B0;
+  --accent-cta-hover: #3671C2;
   --accent-cta-text: #FFFFFF;
-  --accent-soft-bg: rgba(37, 99, 235, 0.08);
-  --accent-soft-border: rgba(37, 99, 235, 0.24);
+  --accent-soft-bg: rgba(145, 185, 255, 0.1);
+  --accent-soft-border: rgba(145, 185, 255, 0.3);
 
-  --glow-color: rgba(37, 99, 235, 0.14);
-  --glow-strong: rgba(37, 99, 235, 0.24);
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.04);
-  --shadow-md: 0 12px 32px -12px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.04);
-  --shadow-hover: 0 24px 48px -16px rgba(15, 23, 42, 0.16), 0 4px 12px rgba(37, 99, 235, 0.08);
+  --glow-color: rgba(145, 185, 255, 0.16);
+  --glow-strong: rgba(240, 196, 106, 0.18);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 14px 36px -12px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(145, 185, 255, 0.1);
+  --shadow-hover: 0 24px 52px -14px rgba(0, 0, 0, 0.7), 0 0 28px -6px rgba(145, 185, 255, 0.18);
 
   --motion-fast: 180ms;
   --motion-base: 280ms;
@@ -42,68 +42,68 @@
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-/* Dev Mode (Futurista / Cyberpunk: Roxo, Verde & Amarelo sobre Dark) */
+/* Dev: preto, roxo profundo e verde-floresta com realces luminosos. */
 [data-theme="dev"] {
   color-scheme: dark;
-  --bg-page: #07080C;
-  --bg-surface: #0F111A;
-  --bg-surface-alt: #161926;
-  --bg-header: rgba(7, 8, 12, 0.82);
-  --bg-overlay: rgba(4, 5, 10, 0.82);
+  --bg-page: #07070B;
+  --bg-surface: #0F0D15;
+  --bg-surface-alt: #0D2819;
+  --bg-header: rgba(7, 7, 11, 0.88);
+  --bg-overlay: rgba(3, 3, 7, 0.84);
 
-  --border-subtle: rgba(124, 58, 237, 0.28);
-  --border-strong: rgba(16, 185, 129, 0.48);
+  --border-subtle: rgba(167, 139, 250, 0.28);
+  --border-strong: rgba(104, 211, 145, 0.48);
 
-  --text-primary: #F8FAFC;
-  --text-secondary: #94A3B8;
-  --text-muted: #94A3B8;
+  --text-primary: #F5F2FB;
+  --text-secondary: #D0C8DE;
+  --text-muted: #B8AFCB;
 
-  --accent-primary: #10B981;   /* Verde destaque nos títulos e métricas */
-  --accent-secondary: #7C3AED; /* Roxo vibrante nos botões e bordas */
-  --accent-badge: #FACC15;     /* Amarelo para selos/alertas técnicos */
+  --accent-primary: #B69AFF;
+  --accent-secondary: #68D391;
+  --accent-badge: #FACC15;
 
-  --accent-cta-bg: #7C3AED;    /* Roxo com branco = 5.7:1 AA */
+  --accent-cta-bg: #7C3AED;
   --accent-cta-hover: #6D28D9;
   --accent-cta-text: #FFFFFF;
-  --accent-soft-bg: rgba(16, 185, 129, 0.1);
-  --accent-soft-border: rgba(16, 185, 129, 0.32);
+  --accent-soft-bg: rgba(182, 154, 255, 0.11);
+  --accent-soft-border: rgba(182, 154, 255, 0.32);
 
-  --glow-color: rgba(16, 185, 129, 0.18);
-  --glow-strong: rgba(124, 58, 237, 0.28);
+  --glow-color: rgba(104, 211, 145, 0.18);
+  --glow-strong: rgba(182, 154, 255, 0.34);
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 14px 36px -12px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(124, 58, 237, 0.12);
-  --shadow-hover: 0 24px 52px -14px rgba(0, 0, 0, 0.8), 0 0 28px -6px rgba(124, 58, 237, 0.25);
+  --shadow-md: 0 14px 36px -12px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(182, 154, 255, 0.14);
+  --shadow-hover: 0 24px 52px -14px rgba(0, 0, 0, 0.8), 0 0 28px -6px rgba(104, 211, 145, 0.24);
 }
 
-/* Mkt Mode (Preto & Verde — Foco em Performance) */
+/* Mkt: preto, verde, marfim e dourado para uma leitura editorial e analítica. */
 [data-theme="mkt"] {
   color-scheme: dark;
   --bg-page: #050706;
-  --bg-surface: #0D120F;
+  --bg-surface: #0D130F;
   --bg-surface-alt: #131B16;
-  --bg-header: rgba(5, 7, 6, 0.84);
-  --bg-overlay: rgba(3, 5, 4, 0.82);
+  --bg-header: rgba(5, 7, 6, 0.9);
+  --bg-overlay: rgba(0, 0, 0, 0.84);
 
-  --border-subtle: rgba(34, 197, 94, 0.25);
-  --border-strong: rgba(34, 197, 94, 0.5);
+  --border-subtle: rgba(232, 198, 106, 0.2);
+  --border-strong: rgba(112, 189, 136, 0.42);
 
-  --text-primary: #F8FAFC;
-  --text-secondary: #9CA3AF;
-  --text-muted: #9CA3AF;
+  --text-primary: #F6F4ED;
+  --text-secondary: #C5C9C1;
+  --text-muted: #A9B0A5;
 
-  --accent-primary: #22C55E;   /* Verde performance */
-  --accent-secondary: #15803D; /* Verde profundo de apoio */
-  --accent-badge: #EAB308;     /* Destaque de ROI/conversão */
+  --accent-primary: #E8C66A;
+  --accent-secondary: #70BD88;
+  --accent-badge: #F2D477;
 
-  --accent-cta-bg: #15803D;    /* Verde profundo com branco = 5.14:1 AA */
-  --accent-cta-hover: #166534;
+  --accent-cta-bg: #2E6B45;
+  --accent-cta-hover: #367A4D;
   --accent-cta-text: #FFFFFF;
-  --accent-soft-bg: rgba(34, 197, 94, 0.1);
-  --accent-soft-border: rgba(34, 197, 94, 0.34);
+  --accent-soft-bg: rgba(112, 189, 136, 0.1);
+  --accent-soft-border: rgba(112, 189, 136, 0.3);
 
-  --glow-color: rgba(34, 197, 94, 0.18);
-  --glow-strong: rgba(34, 197, 94, 0.28);
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.45);
-  --shadow-md: 0 14px 36px -12px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(34, 197, 94, 0.1);
-  --shadow-hover: 0 24px 52px -14px rgba(0, 0, 0, 0.82), 0 0 28px -6px rgba(34, 197, 94, 0.22);
+  --glow-color: rgba(112, 189, 136, 0.15);
+  --glow-strong: rgba(232, 198, 106, 0.24);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.38);
+  --shadow-md: 0 14px 36px -12px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(232, 198, 106, 0.09);
+  --shadow-hover: 0 24px 48px -16px rgba(0, 0, 0, 0.76), 0 4px 12px rgba(112, 189, 136, 0.16);
 }
