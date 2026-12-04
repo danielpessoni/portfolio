@@ -1,4 +1,6 @@
+import type { CSSProperties } from 'react'
 import Button from './Button'
+import Icon from './Icon'
 
 interface HeroProps {
   mode: 'freela' | 'dev' | 'mkt'
@@ -8,29 +10,57 @@ interface HeroProps {
   action: string
 }
 
+const badgeByMode = {
+  freela: { label: 'FOCO', title: 'Ideias que viram experiências' },
+  dev: { label: 'STACK', title: 'Arquitetura & interface limpa' },
+  mkt: { label: 'DIREÇÃO', title: 'Conteúdo que gera ação' },
+}
+
 export default function Hero({ mode, eyebrow, title, description, action }: HeroProps) {
+  const badge = badgeByMode[mode]
+
   return (
     <section className={`hero hero-${mode}`}>
       <div className="hero-copy">
-        <div className="hero-eyebrow"><span className="eyebrow-dot" />{eyebrow}</div>
-        <h1>{title}</h1>
-        <p>{description}</p>
-        <div className="hero-actions">
+        <div className="hero-eyebrow hero-stagger" style={{ '--stagger-index': 0 } as CSSProperties}>
+          <span className="eyebrow-dot" aria-hidden="true" />
+          <span>{eyebrow}</span>
+        </div>
+        <h1 className="hero-stagger" style={{ '--stagger-index': 1 } as CSSProperties}>{title}</h1>
+        <p className="hero-lead hero-stagger" style={{ '--stagger-index': 2 } as CSSProperties}>{description}</p>
+        <div className="hero-actions hero-stagger" style={{ '--stagger-index': 3 } as CSSProperties}>
           <Button href="#contato">{action}</Button>
-          <a className="text-link" href="#projetos">Conheça meu trabalho <span aria-hidden="true">↓</span></a>
+          <a className="text-link" href="#projetos">
+            <span>{mode === 'mkt' ? 'Ver formações' : 'Conheça meu trabalho'}</span>
+            <Icon name="arrow-down" size={15} className="text-link-icon" />
+          </a>
         </div>
-        <div className="hero-note"><span className="availability-dot" /> Disponível para novos projetos</div>
+        <div className="hero-note hero-stagger" style={{ '--stagger-index': 4 } as CSSProperties}>
+          <span className="availability-dot" aria-hidden="true" />
+          <span>Disponível para novos projetos</span>
+        </div>
       </div>
-      <div className="hero-visual">
+
+      <div className="hero-visual hero-stagger" style={{ '--stagger-index': 2 } as CSSProperties}>
+        <div className="hero-glow" aria-hidden="true" />
         <div className="portrait-frame">
-          <img src="/portrait.svg" alt="Ilustração abstrata de perfil" />
-          <div className="portrait-caption"><span>OLÁ, EU SOU</span><strong>CRIATIVIDADE EM MOVIMENTO</strong></div>
+          <img src="/portrait.svg" alt="Ilustração editorial de perfil profissional" />
+          <div className="portrait-scrim" aria-hidden="true" />
+          <div className="portrait-caption">
+            <span>OLÁ, EU SOU</span>
+            <strong>CRIATIVIDADE EM MOVIMENTO</strong>
+          </div>
         </div>
-        <div className="hero-sticker"><span>✳</span><b>IDEIAS<br />QUE VIRAM<br />EXPERIÊNCIAS</b></div>
-        <span className="hero-orbit orbit-one" />
-        <span className="hero-orbit orbit-two" />
+        <div className="hero-badge" aria-hidden="true">
+          <span className="hero-badge-icon"><Icon name="sparkle" size={16} /></span>
+          <div className="hero-badge-copy">
+            <small>{badge.label}</small>
+            <b>{badge.title}</b>
+          </div>
+        </div>
       </div>
-      <div className="hero-index"><span>01</span> / 04</div>
+
+      <div className="hero-index" aria-hidden="true"><span>01</span> / 04</div>
     </section>
   )
 }

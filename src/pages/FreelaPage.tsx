@@ -1,5 +1,7 @@
 import Carousel from '../components/Carousel'
+import Icon from '../components/Icon'
 import ModePortfolio from '../components/ModePortfolio'
+import Reveal from '../components/Reveal'
 import type { Project } from '../types/project'
 
 interface FreelaPageProps {
@@ -16,14 +18,33 @@ const processSteps = [
 export function FreelaComplement() {
   return (
     <section className="freela-complement section-wrap" id="processo">
-      <div className="section-heading">
-        <div><span className="eyebrow">DO PRIMEIRO OI AO LANÇAMENTO</span><h2>Um processo leve.<br />Um resultado com intenção.</h2></div>
-        <p>Você acompanha tudo de perto, entende cada decisão e sabe exatamente qual é o próximo passo.</p>
-      </div>
-      <div className="process-layout">
-        <Carousel items={processSteps} />
-        <div className="promise-card"><span className="promise-mark">✳</span><span className="eyebrow">PARCERIA DE VERDADE</span><h3>Seu negócio no centro de cada decisão.</h3><p>Estratégia, design e desenvolvimento trabalham juntos para criar algo útil para você e para quem você atende.</p><a href="#contato">Vamos conversar <span>↗</span></a></div>
-      </div>
+      <Reveal>
+        <div className="section-heading">
+          <div>
+            <span className="eyebrow">DO PRIMEIRO OI AO LANÇAMENTO</span>
+            <h2>Um processo leve.<br />Um resultado com intenção.</h2>
+          </div>
+          <p>Você acompanha tudo de perto, entende cada decisão e sabe exatamente qual é o próximo passo.</p>
+        </div>
+      </Reveal>
+
+      <Reveal delay={80}>
+        <div className="process-layout">
+          <Carousel items={processSteps} />
+          <div className="promise-card">
+            <span className="promise-mark" aria-hidden="true">
+              <Icon name="sparkle" size={24} />
+            </span>
+            <span className="eyebrow">PARCERIA DE VERDADE</span>
+            <h3>Seu negócio no centro de cada decisão.</h3>
+            <p>Estratégia, design e desenvolvimento trabalham juntos para criar algo útil para você e para quem você atende.</p>
+            <a href="#contato">
+              <span>Vamos conversar</span>
+              <Icon name="arrow-up-right" size={16} className="link-arrow" />
+            </a>
+          </div>
+        </div>
+      </Reveal>
     </section>
   )
 }

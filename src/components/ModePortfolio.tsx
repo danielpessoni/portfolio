@@ -46,7 +46,7 @@ export default function ModePortfolio({ mode, homePath, switchModes, onModeChang
   return (
     <div id="top" className={`portfolio-page theme-${mode}`}>
       <Header mode={mode} homePath={homePath} switchModes={switchModes} onModeChange={onModeChange} />
-      <main>
+      <main id="conteudo-principal" tabIndex={-1}>
         <Hero mode={mode} {...heroCopy[mode]} />
         <FilterMarquee items={filters} activeFilter={activeFilter} onSelect={(value) => setFilterState({ mode, value })} mode={mode} />
         <ProjectGallery projects={projects} mode={mode} activeFilter={activeFilter} onClearFilter={() => setFilterState({ mode, value: '' })} />
