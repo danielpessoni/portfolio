@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+  <defs><linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dfe8de"/><stop offset="1" stop-color="#b9cbb9"/></linearGradient></defs>
+  <path fill="#eeeae2" d="M0 0h1200v800H0z"/><path fill="#f8f6f0" d="M48 40h1104v720H48z"/>
+  <rect x="48" y="40" width="1104" height="56" fill="#f8f6f0"/><text x="88" y="76" font-family="Georgia,serif" font-size="21" fill="#263e35">LUME <tspan fill="#9aab8f">•</tspan></text>
+  <text x="650" y="74" font-family="Arial,sans-serif" font-size="10" letter-spacing="2" fill="#536459">O ESTÚDIO</text><text x="780" y="74" font-family="Arial,sans-serif" font-size="10" letter-spacing="2" fill="#536459">TRATAMENTOS</text><text x="951" y="74" font-family="Arial,sans-serif" font-size="10" letter-spacing="2" fill="#536459">CONTATO</text>
+  <rect x="48" y="96" width="1104" height="616" fill="url(#a)"/>
+  <circle cx="910" cy="390" r="212" fill="#f0e9da" fill-opacity=".65"/><circle cx="1000" cy="298" r="70" fill="#e1ae78" fill-opacity=".4"/>
+  <path d="M690 712c28-127 99-243 193-300 73-43 169-45 269-2v302H690Z" fill="#667a69"/>
+  <path d="M809 711c31-98 80-159 150-190 76-34 134-17 193 7v183H809Z" fill="#81937e"/>
+  <text x="105" y="258" font-family="Arial,sans-serif" font-size="11" letter-spacing="4" fill="#466155">CUIDADO QUE COMEÇA EM VOCÊ</text>
+  <text x="100" y="337" font-family="Georgia,serif" font-size="58" fill="#243d32">Respire fundo.</text><text x="100" y="407" font-family="Georgia,serif" font-size="58" fill="#243d32">Você chegou.</text>
+  <text x="104" y="462" font-family="Arial,sans-serif" font-size="15" fill="#536459">Um espaço de bem-estar para desacelerar</text><text x="104" y="487" font-family="Arial,sans-serif" font-size="15" fill="#536459">e voltar para o que realmente importa.</text>
+  <rect x="104" y="528" width="188" height="51" rx="2" fill="#355b49"/><text x="127" y="559" font-family="Arial,sans-serif" font-size="12" letter-spacing="1" fill="#fff">ENCONTRE SEU MOMENTO ↗</text>
+  <rect x="430" y="712" width="340" height="48" fill="#f8f6f0"/><circle cx="464" cy="736" r="5" fill="#89a06e"/><text x="481" y="740" font-family="Arial,sans-serif" font-size="10" letter-spacing="1" fill="#536459">MASSAGEM • YOGA • TERAPIAS</text>
+</svg>

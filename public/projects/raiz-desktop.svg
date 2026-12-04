@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+  <rect width="1200" height="800" fill="#e4e6d9"/><rect x="46" y="38" width="1108" height="724" fill="#f8f8f2"/>
+  <rect x="46" y="38" width="1108" height="66" fill="#f8f8f2"/><text x="91" y="80" font-family="Georgia,serif" font-size="25" fill="#31533b">raiz<span fill="#e48c44">.</span></text>
+  <text x="700" y="78" font-family="Arial,sans-serif" font-size="10" letter-spacing="2" fill="#65715e">NOSSA HISTÓRIA</text><text x="853" y="78" font-family="Arial,sans-serif" font-size="10" letter-spacing="2" fill="#65715e">PRODUTOS</text><text x="985" y="78" font-family="Arial,sans-serif" font-size="10" letter-spacing="2" fill="#65715e">CESTINHA (0)</text>
+  <rect x="46" y="104" width="1108" height="588" fill="#e9eadb"/><circle cx="881" cy="391" r="235" fill="#d5ddc1"/>
+  <path d="M695 557c69-119 153-165 276-180 62-8 114 9 183 49v266H695V557Z" fill="#82975f"/>
+  <ellipse cx="854" cy="410" rx="121" ry="71" fill="#c97b45" transform="rotate(-16 854 410)"/><ellipse cx="968" cy="465" rx="118" ry="63" fill="#e5b35f" transform="rotate(18 968 465)"/>
+  <path d="M835 372c-23-50-14-90 25-122 17 42 13 79-25 122ZM964 417c4-62 32-98 83-111-6 49-31 84-83 111Z" fill="#537649"/>
+  <text x="102" y="224" font-family="Arial,sans-serif" font-size="10" letter-spacing="4" fill="#68804d">DA TERRA PARA A SUA MESA</text>
+  <text x="98" y="314" font-family="Georgia,serif" font-size="64" fill="#2f4833">Comida de</text><text x="98" y="382" font-family="Georgia,serif" font-size="64" fill="#2f4833">verdade. Ponto.</text>
+  <text x="103" y="435" font-family="Arial,sans-serif" font-size="14" fill="#66705f">Orgânicos locais, frescos e cheios de</text><text x="103" y="459" font-family="Arial,sans-serif" font-size="14" fill="#66705f">história. Escolhidos com cuidado.</text>
+  <rect x="102" y="502" width="169" height="48" rx="22" fill="#476344"/><text x="126" y="531" font-family="Arial,sans-serif" font-size="10" letter-spacing=".7" fill="#fff">MONTE SUA CESTA ↗</text>
+  <text x="102" y="641" font-family="Arial,sans-serif" font-size="9" letter-spacing="2" fill="#78816e">PRODUÇÃO LOCAL • ESCOLHAS CONSCIENTES</text>
+</svg>

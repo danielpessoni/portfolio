@@ -1,0 +1,42 @@
+/* Tema Base / Freela Mode (Clean, Branco & Azul) */
+:root,
+[data-theme="freela"] {
+  --bg-page: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --bg-surface-alt: #F1F5F9;
+  --border-subtle: #E2E8F0;
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --accent-primary: #2563EB;   /* Azul principal (CTAs e destaques) */
+  --accent-secondary: #0EA5E9; /* Azul claro de apoio */
+  --accent-badge: #F59E0B;     /* Detalhe pontual */
+  --glow-color: rgba(37, 99, 235, 0.12);
+}
+
+/* Dev Mode (Futurista / Cyberpunk: Roxo, Verde & Amarelo sobre Dark) */
+[data-theme="dev"] {
+  --bg-page: #07080C;
+  --bg-surface: #0F111A;
+  --bg-surface-alt: #161926;
+  --border-subtle: rgba(124, 58, 237, 0.28);
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --accent-primary: #10B981;   /* Verde destaque nos títulos e métricas */
+  --accent-secondary: #7C3AED; /* Roxo vibrante nos botões e bordas */
+  --accent-badge: #FACC15;     /* Amarelo para selos/alertas técnicos */
+  --glow-color: rgba(16, 185, 129, 0.18);
+}
+
+/* Mkt Mode (Preto & Verde — base pronta para ajustar os tons depois) */
+[data-theme="mkt"] {
+  --bg-page: #050706;
+  --bg-surface: #0D120F;
+  --bg-surface-alt: #131B16;
+  --border-subtle: rgba(34, 197, 94, 0.25);
+  --text-primary: #F8FAFC;
+  --text-secondary: #9CA3AF;
+  --accent-primary: #22C55E;   /* Verde performance */
+  --accent-secondary: #15803D; /* Verde profundo de apoio */
+  --accent-badge: #EAB308;     /* Destaque de ROI/conversão */
+  --glow-color: rgba(34, 197, 94, 0.18);
+}

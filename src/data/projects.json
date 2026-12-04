@@ -1,0 +1,56 @@
+[
+  {
+    "id": "atelier-lume",
+    "active": true,
+    "freelaTitle": "Ateliê Lume — uma presença digital que acolhe",
+    "freelaDescription": "Site de apresentação para um estúdio de bem-estar, com informações claras, agenda acessível e contato direto pelo WhatsApp.",
+    "freelaScopes": ["Site institucional", "Agendamento online"],
+    "freelaNiche": "Saúde & bem-estar",
+    "freelaBenefits": ["Agendamento simples em qualquer dispositivo", "Serviços e horários organizados", "Contato direto sem formulários longos"],
+    "devTitle": "Ateliê Lume — booking experience",
+    "devDescription": "Landing page responsiva com navegação acessível, foco em conversão e fluxo de agendamento conectado ao WhatsApp.",
+    "stacks": ["React", "TypeScript", "Tailwind CSS"],
+    "repoUrl": "https://github.com/",
+    "deployUrl": "https://example.com/",
+    "images": {
+      "desktop": "/projects/lume-desktop.svg",
+      "mobile": "/projects/lume-mobile.svg"
+    }
+  },
+  {
+    "id": "norte-studio",
+    "active": true,
+    "freelaTitle": "Norte Studio — marca pronta para crescer",
+    "freelaDescription": "Uma vitrine digital para um estúdio criativo apresentar seu portfólio, contar sua história e receber novos pedidos.",
+    "freelaScopes": ["Site institucional", "Identidade digital"],
+    "freelaNiche": "Criatividade & design",
+    "freelaBenefits": ["Portfólio visual fácil de atualizar", "Apresentação consistente da marca", "Atalho de orçamento sempre visível"],
+    "devTitle": "Norte Studio — creative portfolio",
+    "devDescription": "Experiência editorial construída com componentes reutilizáveis, animações suaves e carregamento otimizado.",
+    "stacks": ["React", "TypeScript", "CSS", "Vite"],
+    "repoUrl": "https://github.com/",
+    "deployUrl": "https://example.com/",
+    "images": {
+      "desktop": "/projects/norte-desktop.svg",
+      "mobile": "/projects/norte-mobile.svg"
+    }
+  },
+  {
+    "id": "raiz-organicos",
+    "active": true,
+    "freelaTitle": "Raiz Orgânicos — do campo à sua mesa",
+    "freelaDescription": "Loja demonstrativa para apresentar produtos locais, destacar a origem dos ingredientes e facilitar pedidos.",
+    "freelaScopes": ["Loja virtual", "Automação de atendimento"],
+    "freelaNiche": "Alimentação & varejo",
+    "freelaBenefits": ["Produtos apresentados com clareza", "Pedidos iniciados pelo canal favorito", "Experiência de compra pensada para mobile"],
+    "devTitle": "Raiz Orgânicos — commerce starter",
+    "devDescription": "Catálogo responsivo com cartões de produto, hierarquia visual clara e chamadas para ação acessíveis.",
+    "stacks": ["React", "TypeScript", "Tailwind CSS", "Node.js"],
+    "repoUrl": "https://github.com/",
+    "deployUrl": "https://example.com/",
+    "images": {
+      "desktop": "/projects/raiz-desktop.svg",
+      "mobile": "/projects/raiz-mobile.svg"
+    }
+  }
+]

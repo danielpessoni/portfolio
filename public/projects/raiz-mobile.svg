@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 800">
+  <rect width="390" height="800" fill="#f8f8f2"/><text x="24" y="42" font-family="Georgia,serif" font-size="24" fill="#31533b">raiz<span fill="#e48c44">.</span></text><text x="343" y="42" font-family="Arial,sans-serif" font-size="19" fill="#65715e">☰</text>
+  <rect y="68" width="390" height="732" fill="#e9eadb"/><text x="25" y="129" font-family="Arial,sans-serif" font-size="8" letter-spacing="2.5" fill="#68804d">DA TERRA PARA A SUA MESA</text>
+  <text x="23" y="198" font-family="Georgia,serif" font-size="47" fill="#2f4833">Comida de</text><text x="23" y="250" font-family="Georgia,serif" font-size="47" fill="#2f4833">verdade.</text><text x="23" y="302" font-family="Georgia,serif" font-size="47" fill="#2f4833">Ponto.</text>
+  <text x="26" y="341" font-family="Arial,sans-serif" font-size="12" fill="#66705f">Orgânicos locais, frescos e cheios de</text><text x="26" y="360" font-family="Arial,sans-serif" font-size="12" fill="#66705f">história. Escolhidos com cuidado.</text>
+  <rect x="26" y="389" width="172" height="47" rx="22" fill="#476344"/><text x="49" y="418" font-family="Arial,sans-serif" font-size="10" letter-spacing=".4" fill="#fff">MONTE SUA CESTA ↗</text>
+  <circle cx="192" cy="604" r="136" fill="#d5ddc1"/><ellipse cx="170" cy="599" rx="81" ry="46" fill="#c97b45" transform="rotate(-16 170 599)"/><ellipse cx="253" cy="638" rx="76" ry="40" fill="#e5b35f" transform="rotate(18 253 638)"/><path d="M154 574c-15-33-9-61 16-82 11 28 8 52-16 82ZM250 607c3-41 21-65 55-74-4 33-21 56-55 74Z" fill="#537649"/>
+  <text x="26" y="779" font-family="Arial,sans-serif" font-size="8" letter-spacing="1.3" fill="#78816e">PRODUÇÃO LOCAL • ESCOLHAS CONSCIENTES</text>
+</svg>

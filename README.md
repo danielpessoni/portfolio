@@ -1,75 +1,30 @@
-# React + TypeScript + Vite
+# Portfólio multi-contexto
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Portfólio em React, TypeScript, Vite e Tailwind CSS, com experiências Freela, Dev e Mkt.
 
-Currently, two official plugins are available:
+## Executar localmente
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Para validar a versão de produção:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm run build
+npm run preview
 ```
+
+## Rotas
+
+- `/` — Freela, sem seletor de contexto.
+- `/dev` — começa em Dev e permite alternar entre Dev e Freela.
+- `/mkt` — Marketing, sem seletor de contexto.
+- `/f` — começa em Dev e permite alternar entre os três contextos.
+
+## Personalização
+
+Os projetos, filtros e estatísticas técnicas são mantidos em `src/data/projects.json`. Cada item ativo precisa conter os campos obrigatórios definidos em `src/types/project.ts`; os incompletos ou inativos não aparecem. As imagens locais de demonstração ficam em `public/projects/`.
+
+Os projetos e URLs incluídos são exemplos para personalizar. Atualize também os links de WhatsApp e redes sociais em `src/components/Header.tsx` e `src/components/Footer.tsx`, e substitua as credenciais de exemplo em `src/pages/MktPage.tsx` por informações verificáveis antes de publicar.
