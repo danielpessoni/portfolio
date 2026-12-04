@@ -1,56 +1,110 @@
 [
   {
-    "id": "atelier-lume",
+    "id": "gta-vi",
     "active": true,
-    "freelaTitle": "Ateliê Lume — uma presença digital que acolhe",
-    "freelaDescription": "Site de apresentação para um estúdio de bem-estar, com informações claras, agenda acessível e contato direto pelo WhatsApp.",
-    "freelaScopes": ["Site institucional", "Agendamento online"],
-    "freelaNiche": "Saúde & bem-estar",
-    "freelaBenefits": ["Agendamento simples em qualquer dispositivo", "Serviços e horários organizados", "Contato direto sem formulários longos"],
-    "devTitle": "Ateliê Lume — booking experience",
-    "devDescription": "Landing page responsiva com navegação acessível, foco em conversão e fluxo de agendamento conectado ao WhatsApp.",
-    "stacks": ["React", "TypeScript", "Tailwind CSS"],
-    "repoUrl": "https://github.com/",
-    "deployUrl": "https://example.com/",
+    "freelaTitle": "GTA VI — landing page demonstrativa",
+    "freelaDescription": "Estudo visual de uma landing page promocional, reproduzida durante um evento de programação. Não é uma página oficial nem um trabalho para cliente.",
+    "freelaScopes": ["Landing page", "Conteúdo promocional", "Experiência responsiva"],
+    "freelaNiche": "Entretenimento / estudo",
+    "freelaBenefits": ["Conteúdo organizado em seções", "Narrativa visual para divulgação", "Layout adaptado a diferentes telas"],
+    "devTitle": "GTA VI — landing page e hub de estudos",
+    "devDescription": "Landing page reproduzida durante a Semana do Zero ao Programador Contratado. O repositório também reúne um hub autoral e tutoriais de estudo; o deploy abre diretamente a landing page.",
+    "stacks": ["HTML5", "CSS3", "JavaScript", "GSAP", "ScrollTrigger"],
+    "repoUrl": "https://github.com/danielpessoni/SZPC-GTA-VI",
+    "deployUrl": "https://danielpessoni.github.io/SZPC-GTA-VI/html/gta6-lp.html",
     "images": {
-      "desktop": "/projects/lume-desktop.svg",
-      "mobile": "/projects/lume-mobile.svg"
+      "desktop": "/projects/GTA%20VI/GTA%20VI%20-%20LP%20-%20Desktop.png",
+      "mobile": "/projects/GTA%20VI/GTA%20VI%20-%20LP%20-%20Mobile.png"
     }
   },
   {
-    "id": "norte-studio",
+    "id": "institucional-afiacao",
     "active": true,
-    "freelaTitle": "Norte Studio — marca pronta para crescer",
-    "freelaDescription": "Uma vitrine digital para um estúdio criativo apresentar seu portfólio, contar sua história e receber novos pedidos.",
-    "freelaScopes": ["Site institucional", "Identidade digital"],
-    "freelaNiche": "Criatividade & design",
-    "freelaBenefits": ["Portfólio visual fácil de atualizar", "Apresentação consistente da marca", "Atalho de orçamento sempre visível"],
-    "devTitle": "Norte Studio — creative portfolio",
-    "devDescription": "Experiência editorial construída com componentes reutilizáveis, animações suaves e carregamento otimizado.",
-    "stacks": ["React", "TypeScript", "CSS", "Vite"],
-    "repoUrl": "https://github.com/",
-    "deployUrl": "https://example.com/",
+    "freelaTitle": "Site institucional — conceito para serviço de afiação",
+    "freelaDescription": "Molde demonstrativo para apresentar serviços, informações institucionais e formas de contato. O conteúdo é de exemplo e não representa um cliente.",
+    "freelaScopes": ["Site institucional", "Apresentação de serviços", "Contato"],
+    "freelaNiche": "Serviços de afiação / conceito",
+    "freelaBenefits": ["Serviços organizados em páginas", "Informações institucionais fáceis de localizar", "Acesso direto aos canais de contato"],
+    "devTitle": "Institucional Afiação — molde em React e TypeScript",
+    "devDescription": "Projeto de estudo refatorado e componentizado, com páginas de início, serviços, apresentação e contato. O repositório identifica o projeto como molde, não como entrega para cliente.",
+    "stacks": ["React", "TypeScript", "Vite", "Tailwind CSS", "React Router"],
+    "repoUrl": "https://github.com/danielpessoni/institucional-afiacao",
+    "deployUrl": "https://institucional-afiacao.vercel.app/",
     "images": {
-      "desktop": "/projects/norte-desktop.svg",
-      "mobile": "/projects/norte-mobile.svg"
+      "desktop": "/projects/Institucional%20Afia%C3%A7%C3%A3o/Institucional%20Afia%C3%A7%C3%A3o%20-%20Desktop.png",
+      "mobile": "/projects/Institucional%20Afia%C3%A7%C3%A3o/Institucional%20Afia%C3%A7%C3%A3o%20-%20Mobile.png"
     }
   },
   {
-    "id": "raiz-organicos",
+    "id": "ouro-fino-afiacao",
     "active": true,
-    "freelaTitle": "Raiz Orgânicos — do campo à sua mesa",
-    "freelaDescription": "Loja demonstrativa para apresentar produtos locais, destacar a origem dos ingredientes e facilitar pedidos.",
-    "freelaScopes": ["Loja virtual", "Automação de atendimento"],
-    "freelaNiche": "Alimentação & varejo",
-    "freelaBenefits": ["Produtos apresentados com clareza", "Pedidos iniciados pelo canal favorito", "Experiência de compra pensada para mobile"],
-    "devTitle": "Raiz Orgânicos — commerce starter",
-    "devDescription": "Catálogo responsivo com cartões de produto, hierarquia visual clara e chamadas para ação acessíveis.",
-    "stacks": ["React", "TypeScript", "Tailwind CSS", "Node.js"],
-    "repoUrl": "https://github.com/",
-    "deployUrl": "https://example.com/",
+    "freelaTitle": "Ouro Fino — conceito de landing page",
+    "freelaDescription": "Projeto conceitual de uma página para serviços de afiação. Marca, contatos e demais informações exibidas são demonstrativos, sem representar uma empresa ou trabalho contratado.",
+    "freelaScopes": ["Landing page", "Apresentação de serviços", "Fluxo de contato"],
+    "freelaNiche": "Serviços de afiação / conceito",
+    "freelaBenefits": ["Serviços apresentados em uma sequência clara", "Chamadas de contato em destaque", "Informações demonstrativas adaptadas para mobile"],
+    "devTitle": "Ouro Fino — landing page conceitual",
+    "devDescription": "Demonstração de uma página institucional para afiação de instrumentos. A marca, os dados de contato, as credenciais e as informações comerciais exibidas são fictícios.",
+    "stacks": ["React", "TypeScript", "Vite", "Tailwind CSS", "TanStack Start", "React Hook Form", "Zod"],
+    "repoUrl": "https://github.com/danielpessoni/ouro-fino-afiacao",
+    "deployUrl": "https://ouro-fino-afiacao.vercel.app/",
     "images": {
-      "desktop": "/projects/raiz-desktop.svg",
-      "mobile": "/projects/raiz-mobile.svg"
+      "desktop": "/projects/Ouro%20Fino%20-%20Afia%C3%A7%C3%A3o/Ouro%20Fino%20-%20Desktop.png",
+      "mobile": "/projects/Ouro%20Fino%20-%20Afia%C3%A7%C3%A3o/Ouro%20Fino%20-%20Mobile.png"
+    }
+  },
+  {
+    "id": "studio-aura",
+    "active": true,
+    "freelaTitle": "Studio Aura — conceito para interiores",
+    "freelaDescription": "Landing page conceitual para um estúdio fictício de arquitetura e interiores, com portfólio visual e apresentação de processo. Não representa um cliente real.",
+    "freelaScopes": ["Landing page", "Portfólio visual", "Apresentação de processo"],
+    "freelaNiche": "Arquitetura e interiores / conceito",
+    "freelaBenefits": ["Projetos apresentados em galeria", "Processo de trabalho organizado em etapas", "Navegação responsiva"],
+    "devTitle": "Studio Aura — refatoração de landing page",
+    "devDescription": "Projeto de estudo para um estúdio fictício. A base inicial foi gerada com IA durante uma aula; o trabalho posterior reorganizou HTML, CSS e JavaScript em módulos.",
+    "stacks": ["HTML5", "CSS3", "JavaScript", "GSAP", "ScrollTrigger"],
+    "repoUrl": "https://github.com/danielpessoni/aura-design",
+    "deployUrl": "https://danielpessoni.github.io/aura-design/",
+    "images": {
+      "desktop": "/projects/Studio%20Aura/Aura-design%20-%20Desktop.png",
+      "mobile": "/projects/Studio%20Aura/Aura-design%20-%20Mobile.png"
+    }
+  },
+  {
+    "id": "super-mario-galaxy",
+    "active": true,
+    "freelaTitle": "Super Mario Galaxy — projeto conceitual",
+    "freelaDescription": "Peça promocional conceitual para fins educacionais, sem vínculo oficial ou trabalho para cliente. O projeto publicado também informa que Mario e marcas relacionadas pertencem à Nintendo.",
+    "freelaScopes": ["Landing page", "Conteúdo promocional", "Animações e interações"],
+    "freelaNiche": "Entretenimento / conceito",
+    "freelaBenefits": ["Conteúdo distribuído em seções temáticas", "Interações visuais e navegação por teclado", "Experiência adaptada a diferentes telas"],
+    "devTitle": "Super Mario Galaxy — landing page conceitual",
+    "devDescription": "Projeto educacional conceitual cuja base inicial foi gerada com apoio de IA e mentoria. O repositório documenta o foco em organização e modularização, além de declarar que não é um projeto oficial.",
+    "stacks": ["HTML5", "CSS3", "JavaScript", "GSAP", "ScrollTrigger", "Particles.js"],
+    "repoUrl": "https://github.com/danielpessoni/super-mario-galaxy",
+    "deployUrl": "https://danielpessoni.github.io/super-mario-galaxy/",
+    "images": {
+      "desktop": "/projects/Super%20Mario%20Galaxy/Super%20Mario%20Galaxy%20-%20Desktop.png",
+      "mobile": "/projects/Super%20Mario%20Galaxy/Super%20Mario%20Galaxy%20-%20Mobile.png"
+    }
+  },
+  {
+    "id": "syntaxwear",
+    "active": true,
+    "freelaTitle": "SyntaxWear — loja virtual conceitual",
+    "freelaDescription": "E-commerce demonstrativo de uma marca fictícia de calçados e moda urbana, sem operação comercial real.",
+    "freelaScopes": ["Loja virtual", "Catálogo e filtros", "Carrinho de compras"],
+    "freelaNiche": "Moda e calçados / conceito",
+    "freelaBenefits": ["Catálogo com filtros por categoria", "Detalhes de produto e carrinho", "Interface responsiva"],
+    "devTitle": "SyntaxWear — e-commerce em React e TypeScript",
+    "devDescription": "Loja demonstrativa com catálogo, rotas de produtos, carrinho persistido no navegador e formulários validados. A marca e os dados do catálogo são conceituais.",
+    "stacks": ["React", "TypeScript", "Vite", "TanStack Router", "Tailwind CSS", "React Hook Form", "Zod", "ViaCEP API"],
+    "repoUrl": "https://github.com/danielpessoni/syntax-wear-app",
+    "deployUrl": "https://syntax-wear-app-alpha-five.vercel.app/",
+    "images": {
+      "desktop": "/projects/SyntaxWear/SyntaxWear%20-%20desktop.png",
+      "mobile": "/projects/SyntaxWear/SyntaxWear%20-%20mobile.png"
     }
   }
 ]

@@ -11,13 +11,27 @@ interface MktPageProps {
   onModeChange?: (mode: Mode) => void
 }
 
-const focusAreas = ['Copywriting', 'Gestão de Ads', 'SEO / GEO', 'Criação de sites']
+const focusAreas = ['Copywriting', 'SEO']
 
 const credentials = [
-  { area: 'Copywriting', title: 'Copywriting & conteúdo', kind: 'FORMAÇÃO / CERTIFICAÇÃO', description: 'Adicione aqui seus cursos, certificações e exemplos de escrita estratégica.', number: '01' },
-  { area: 'Gestão de Ads', title: 'Mídia paga & performance', kind: 'FORMAÇÃO / CERTIFICAÇÃO', description: 'Apresente plataformas, formações e resultados que possam ser compartilhados.', number: '02' },
-  { area: 'SEO / GEO', title: 'Busca orgânica & descoberta', kind: 'FORMAÇÃO / CERTIFICAÇÃO', description: 'Inclua seus estudos em SEO, conteúdo para mecanismos de busca e GEO.', number: '03' },
-  { area: 'Criação de sites', title: 'Experiências que convertem', kind: 'PROJETOS / CASES', description: 'Mostre como conteúdo, experiência e estratégia se conectam em cada entrega.', number: '04' },
+  {
+    area: 'Copywriting',
+    title: 'Formação APL Experience',
+    kind: 'CURSO CONCLUÍDO · 70 HORAS',
+    description: 'Formação em copywriting com pesquisa de público, estruturas persuasivas e prática de anúncios, e-mails e páginas de vendas.',
+    image: '/certifications/APL-Experience.jpg',
+    imageAlt: 'Certificado de conclusão da Formação APL Experience, com 70 horas, concluída em 2022.',
+    number: '01',
+  },
+  {
+    area: 'SEO',
+    title: 'Curso de SEO — Agência Mestre',
+    kind: 'CURSO CONCLUÍDO',
+    description: 'Estudos de SEO técnico e on-page, conteúdo, link building, métricas e Google Search Console.',
+    image: '/certifications/AgMestre-SEO.jpg',
+    imageAlt: 'Certificado de conclusão do Curso de SEO da Agência Mestre, emitido em 18 de fevereiro de 2026.',
+    number: '02',
+  },
 ]
 
 export default function MktPage({ full = false, onModeChange }: MktPageProps) {
@@ -42,18 +56,20 @@ export default function MktPage({ full = false, onModeChange }: MktPageProps) {
         <FilterMarquee items={focusAreas} activeFilter={activeFilter} onSelect={setActiveFilter} mode="mkt" />
         <section className="credentials-section section-wrap" id="projetos">
           <div className="section-heading">
-            <div><span className="eyebrow">REPERTÓRIO & CREDENCIAIS</span><h2>Estratégia que conecta<br />cada ponto da jornada.</h2></div>
-            <p>Conteúdo, aquisição e experiência trabalham melhor juntos. Esta área está pronta para receber certificações e cases reais.</p>
+            <div><span className="eyebrow">CURSOS & FORMAÇÃO COMPLEMENTAR</span><h2>Estudos em conteúdo<br />e busca orgânica.</h2></div>
+            <p>Formações concluídas e seus temas de estudo, apresentados como cursos — não como certificações profissionais.</p>
           </div>
           <div className="credentials-grid">
             {visibleCredentials.map((item) => (
               <article className="credential-card" key={item.number}>
                 <div className="credential-card-top"><span>{item.kind}</span><b>{item.number}</b></div>
-                <div className="credential-graphic"><span className="credential-symbol">{item.number === '01' ? 'Aa' : item.number === '02' ? '↗' : item.number === '03' ? '⌕' : '✳'}</span><span className="credential-orbit" /></div>
+                <a className="credential-graphic credential-image-link" href={item.image} target="_blank" rel="noreferrer" aria-label={`Abrir documento: ${item.title}`}>
+                  <img src={item.image} alt={item.imageAlt} loading="lazy" />
+                </a>
                 <span className="credential-area">{item.area}</span>
                 <h3>{item.title}</h3>
                 <p>{item.description}</p>
-                <span className="customize-label">PERSONALIZE COM SEUS DADOS</span>
+                <a className="credential-link" href={item.image} target="_blank" rel="noreferrer">Ver documento <span aria-hidden="true">↗</span></a>
               </article>
             ))}
           </div>

@@ -22,6 +22,22 @@ export default function DevComplement({ projects }: DevComplementProps) {
           { title: 'Qualidade & entrega', description: 'Código organizado, testes nos fluxos essenciais e publicação preparada para evoluir com o projeto.', tags: ['Git', 'Vite', 'CI/CD'] },
         ]}
       />
+      <section className="dev-training" aria-labelledby="dev-training-title">
+        <div className="section-heading">
+          <div><span className="eyebrow">FORMAÇÃO COMPLEMENTAR</span><h2 id="dev-training-title">DevQuest — Frontend</h2></div>
+          <p>Formação concluída com mais de 80 horas de conteúdo teórico e prático em desenvolvimento frontend.</p>
+        </div>
+        <article className="dev-training-card">
+          <a className="dev-training-image" href="/certifications/DevQuest-frontend.jpg" target="_blank" rel="noreferrer" aria-label="Abrir certificado de conclusão DevQuest Frontend">
+            <img src="/certifications/DevQuest-frontend.jpg" alt="Certificado de conclusão da formação DevQuest Frontend, com mais de 80 horas." loading="lazy" />
+          </a>
+          <div className="dev-training-copy">
+            <span className="eyebrow">HTML · CSS · JAVASCRIPT · REACT · TYPESCRIPT</span>
+            <p>Estudos da base web e de interfaces modernas, com projetos práticos ao longo da formação, incluindo aplicações desenvolvidas com React e TypeScript.</p>
+            <a className="credential-link" href="/certifications/DevQuest-frontend.jpg" target="_blank" rel="noreferrer">Ver documento <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      </section>
     </section>
   )
 }

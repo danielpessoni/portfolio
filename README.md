@@ -25,6 +25,6 @@ npm run preview
 
 ## Personalização
 
-Os projetos, filtros e estatísticas técnicas são mantidos em `src/data/projects.json`. Cada item ativo precisa conter os campos obrigatórios definidos em `src/types/project.ts`; os incompletos ou inativos não aparecem. As imagens locais de demonstração ficam em `public/projects/`.
+Os projetos, filtros e estatísticas técnicas são mantidos em `src/data/projects.json`. Cada item ativo precisa conter os campos obrigatórios definidos em `src/types/project.ts`; os incompletos ou inativos não aparecem. As capturas locais ficam em `public/projects/`. Os projetos são estudos, demonstrações ou conceitos e não devem ser apresentados como trabalhos contratados.
 
-Os projetos e URLs incluídos são exemplos para personalizar. Atualize também os links de WhatsApp e redes sociais em `src/components/Header.tsx` e `src/components/Footer.tsx`, e substitua as credenciais de exemplo em `src/pages/MktPage.tsx` por informações verificáveis antes de publicar.
+Os cursos de Marketing e Frontend são apresentados como formação complementar, com documentos em `public/certifications/`; isso não os classifica como certificações profissionais. Atualize os links de WhatsApp e redes sociais em `src/components/Header.tsx` e `src/components/Footer.tsx` antes de publicar.
