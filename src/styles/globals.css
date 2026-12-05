@@ -704,6 +704,8 @@ select:focus-visible,
 }
 
 .filter-marquee-filter {
+  display: flex;
+  align-items: center;
   min-height: 52px;
   padding: 0;
   border: 0;
@@ -727,6 +729,16 @@ select:focus-visible,
   border-radius: 2px;
   outline: 2px solid var(--accent-primary);
   outline-offset: 4px;
+}
+
+.filter-marquee-static {
+  cursor: default;
+  user-select: none;
+}
+
+.filter-marquee-static:hover,
+.filter-marquee-static.selected {
+  color: var(--text-secondary);
 }
 
 .filter-marquee-group[aria-hidden='true'] {
@@ -962,6 +974,13 @@ select:focus-visible,
   box-shadow: var(--shadow-hover);
 }
 
+[data-theme="dev"] .project-card:hover {
+  border-color: rgba(182, 154, 255, 0.48);
+  box-shadow:
+    0 24px 52px -14px rgba(0, 0, 0, 0.8),
+    0 0 28px -6px rgba(182, 154, 255, 0.24);
+}
+
 .project-frame {
   border: 1px solid var(--border-subtle);
   border-radius: 8px;
@@ -1116,10 +1135,10 @@ select:focus-visible,
 
 .tech-tag {
   padding: 5px 10px;
-  border: 1px solid var(--border-subtle);
+  border: 1px solid rgba(182, 154, 255, 0.32);
   border-radius: 6px;
-  background: var(--bg-surface-alt);
-  color: var(--text-secondary);
+  background: rgba(182, 154, 255, 0.11);
+  color: #B69AFF;
   font-family: var(--font-mono);
   font-size: 14px;
   font-weight: 500;
@@ -2191,7 +2210,7 @@ select:focus-visible,
 
 @keyframes filter-marquee {
   to {
-    transform: translateX(-50%);
+    transform: translateX(-16.666667%);
   }
 }
 

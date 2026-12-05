@@ -1,19 +1,22 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Icon from './Icon'
 import Reveal from './Reveal'
 import type { Project, ProjectGalleryProps } from '../types/project'
 
 export default function ProjectGallery({ projects, mode, activeFilter, onClearFilter }: ProjectGalleryProps) {
-  const [activeNiche, setActiveNiche] = useState('')
+  const [activeScope, setActiveScope] = useState('')
   const [previewProject, setPreviewProject] = useState<Project | null>(null)
   const [previewViewport, setPreviewViewport] = useState<'desktop' | 'mobile'>('desktop')
   const openerRef = useRef<HTMLButtonElement | null>(null)
   const closeButtonRef = useRef<HTMLButtonElement | null>(null)
 
-  const niches = useMemo(
-    () => [...new Set(projects.map((project) => project.freelaNiche || 'Outros'))],
-    [projects],
-  )
+  const scopes = [
+    'Negócio local',
+    'Loja física',
+    'E-Commerce',
+    'Produto digital',
+    'Serviço',
+  ]
 
   const visibleProjects = projects.filter((project) => {
     const matchesFilter = !activeFilter || (
@@ -21,8 +24,8 @@ export default function ProjectGallery({ projects, mode, activeFilter, onClearFi
         ? project.stacks.includes(activeFilter)
         : project.freelaScopes?.includes(activeFilter)
     )
-    const matchesNiche = mode !== 'freela' || !activeNiche || (project.freelaNiche || 'Outros') === activeNiche
-    return matchesFilter && matchesNiche
+    const matchesScope = mode !== 'freela' || !activeScope || project.freelaScope?.includes(activeScope)
+    return matchesFilter && matchesScope
   })
 
   useEffect(() => {
@@ -47,7 +50,7 @@ export default function ProjectGallery({ projects, mode, activeFilter, onClearFi
   }, [previewProject])
 
   function clearFilters() {
-    setActiveNiche('')
+    setActiveScope('')
     onClearFilter()
   }
 
@@ -62,7 +65,7 @@ export default function ProjectGallery({ projects, mode, activeFilter, onClearFi
     openerRef.current?.focus()
   }
 
-  const hasFilters = Boolean(activeFilter || (mode === 'freela' && activeNiche))
+  const hasFilters = Boolean(activeFilter || (mode === 'freela' && activeScope))
 
   return (
     <section className="projects-section section-wrap" id="projetos">
@@ -87,14 +90,14 @@ export default function ProjectGallery({ projects, mode, activeFilter, onClearFi
       <div className="gallery-toolbar">
         {mode === 'freela' && (
           <div className="gallery-controls">
-            <label htmlFor="niche-filter">Filtrar por nicho</label>
+            <label htmlFor="scope-filter">Filtrar por escopo</label>
             <select
-              id="niche-filter"
-              value={activeNiche}
-              onChange={(event) => setActiveNiche(event.target.value)}
+              id="scope-filter"
+              value={activeScope}
+              onChange={(event) => setActiveScope(event.target.value)}
             >
-              <option value="">Todos os nichos</option>
-              {niches.map((niche) => <option key={niche} value={niche}>{niche}</option>)}
+              <option value="">Todos os escopos</option>
+              {scopes.map((scope) => <option key={scope} value={scope}>{scope}</option>)}
             </select>
             {hasFilters && (
               <button className="clear-filter" type="button" onClick={clearFilters}>
@@ -158,7 +161,7 @@ export default function ProjectGallery({ projects, mode, activeFilter, onClearFi
                     <div className="project-title-line">
                       <div>
                         <span className="project-type">
-                          {mode === 'dev' ? 'DESENVOLVIMENTO WEB' : project.freelaNiche || 'PROJETO'}
+                          {mode === 'dev' ? 'DESENVOLVIMENTO WEB' : project.freelaScope?.[0] || 'PROJETO'}
                         </span>
                         <h3>{title}</h3>
                       </div>
@@ -241,7 +244,7 @@ export default function ProjectGallery({ projects, mode, activeFilter, onClearFi
             <div className="preview-modal-header">
               <div>
                 <span className="eyebrow">
-                  {mode === 'dev' ? 'PRÉVIA DO PROJETO' : previewProject.freelaNiche || 'PROJETO'}
+                  {mode === 'dev' ? 'PRÉVIA DO PROJETO' : previewProject.freelaScope?.[0] || 'PROJETO'}
                 </span>
                 <h3 id="preview-modal-title">
                   {mode === 'dev' ? previewProject.devTitle : previewProject.freelaTitle}

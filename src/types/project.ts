@@ -6,7 +6,7 @@ export interface Project {
   freelaTitle: string
   freelaDescription: string
   freelaScopes?: string[]
-  freelaNiche?: string
+  freelaScope?: string[]
   freelaBenefits?: string[]
   devTitle: string
   devDescription: string

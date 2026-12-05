@@ -37,7 +37,14 @@ export default function ModePortfolio({ mode, homePath, switchModes, onModeChang
   const activeFilter = filterState.mode === mode ? filterState.value : ''
   const filters = mode === 'dev'
     ? [...new Set(projects.flatMap((project) => project.stacks))]
-    : [...new Set(projects.flatMap((project) => project.freelaScopes ?? []))]
+    : [
+        { label: 'Todos', value: '' },
+        { label: 'E-commerce', value: 'E-commerce', clickable: projects.some((project) => project.freelaScopes?.includes('E-commerce')) },
+        { label: 'Página de vendas', value: 'Página de vendas', clickable: projects.some((project) => project.freelaScopes?.includes('Página de vendas')) },
+        { label: 'Site institucional', value: 'Site institucional', clickable: projects.some((project) => project.freelaScopes?.includes('Site institucional')) },
+        { label: 'Automações', value: 'Automações', clickable: projects.some((project) => project.freelaScopes?.includes('Automações')) },
+        { label: 'Bot de atendimento', value: 'Bot de atendimento', clickable: projects.some((project) => project.freelaScopes?.includes('Bot de atendimento')) },
+      ]
 
   useEffect(() => {
     document.documentElement.dataset.theme = mode
