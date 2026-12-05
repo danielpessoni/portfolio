@@ -8,6 +8,49 @@ interface FilterMarqueeProps {
 }
 
 export default function FilterMarquee({ items, activeFilter, onSelect, mode }: FilterMarqueeProps) {
+  if (mode !== 'mkt') {
+    const filters = [{ label: 'Todos', value: '' }, ...items.map((item) => ({ label: item, value: item }))]
+
+    return (
+      <section
+        className={`filter-strip filter-strip-${mode}`}
+        aria-label={mode === 'dev' ? 'Filtrar projetos por tecnologia' : 'Filtrar projetos por área de atuação'}
+      >
+        <div className="filter-marquee-viewport">
+          <div className="filter-marquee-track">
+            {[false, true].map((isDuplicate) => (
+              <div
+                className="filter-marquee-group"
+                role="group"
+                aria-label={isDuplicate ? undefined : 'Filtros disponíveis'}
+                aria-hidden={isDuplicate || undefined}
+                key={String(isDuplicate)}
+              >
+                {filters.map(({ label, value }) => {
+                  const isSelected = activeFilter === value
+                  return (
+                    <span className="filter-marquee-item" key={value || 'all'}>
+                      <span className="filter-marquee-separator" aria-hidden="true">/</span>
+                      <button
+                        type="button"
+                        className={`filter-marquee-filter ${isSelected ? 'selected' : ''}`}
+                        aria-pressed={isSelected}
+                        tabIndex={isDuplicate ? -1 : undefined}
+                        onClick={() => onSelect(isSelected ? '' : value)}
+                      >
+                        {label}
+                      </button>
+                    </span>
+                  )
+                })}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
   return (
     <section className={`filter-strip filter-strip-${mode}`} aria-label="Filtrar conteúdo por categoria">
       <div className="filter-label">
