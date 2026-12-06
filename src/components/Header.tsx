@@ -50,9 +50,9 @@ export default function Header({ mode, homePath, switchModes, onModeChange }: He
 
   const secondAnchor = mode === 'mkt'
     ? { href: '#metodo', label: 'Método' }
-    : mode === 'dev'
-      ? { href: '#competencias', label: 'Stack' }
-      : { href: '#processo', label: 'Processo' }
+    : mode === 'freela'
+      ? { href: '#processo', label: 'Processo' }
+      : null
 
   return (
     <>
@@ -78,7 +78,7 @@ export default function Header({ mode, homePath, switchModes, onModeChange }: He
 
           <nav className="main-nav" aria-label="Navegação principal">
             <a href="#projetos">{mode === 'mkt' ? 'Formações' : 'Projetos'}</a>
-            <a href={secondAnchor.href}>{secondAnchor.label}</a>
+            {secondAnchor && <a href={secondAnchor.href}>{secondAnchor.label}</a>}
             <a href="#sobre">Sobre</a>
             <a href="#contato">Contato</a>
           </nav>
@@ -127,9 +127,11 @@ export default function Header({ mode, homePath, switchModes, onModeChange }: He
             <a href="#projetos" onClick={() => setMenuOpen(false)}>
               {mode === 'mkt' ? 'Formações' : 'Projetos'}
             </a>
-            <a href={secondAnchor.href} onClick={() => setMenuOpen(false)}>
-              {secondAnchor.label}
-            </a>
+            {secondAnchor && (
+              <a href={secondAnchor.href} onClick={() => setMenuOpen(false)}>
+                {secondAnchor.label}
+              </a>
+            )}
             <a href="#sobre" onClick={() => setMenuOpen(false)}>
               Sobre
             </a>

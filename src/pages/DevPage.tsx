@@ -1,6 +1,5 @@
 import { FreelaComplement } from './FreelaPage'
 import ModePortfolio from '../components/ModePortfolio'
-import DevComplement from '../components/DevComplement'
 import type { Mode, Project } from '../types/project'
 
 interface DevPageProps {
@@ -17,7 +16,7 @@ export default function DevPage({ mode, onModeChange, projects }: DevPageProps) 
       switchModes={['dev', 'freela']}
       onModeChange={onModeChange}
       projects={projects}
-      complement={mode === 'freela' ? <FreelaComplement /> : <DevComplement projects={projects} />}
+      complement={mode === 'freela' ? <FreelaComplement /> : null}
     />
   )
 }
