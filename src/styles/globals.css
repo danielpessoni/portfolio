@@ -985,7 +985,7 @@ select:focus-visible,
   border: 1px solid var(--border-subtle);
   border-radius: 8px;
   overflow: hidden;
-  background: var(--bg-surface-alt);
+  background: var(--project-image-bg, var(--bg-surface-alt));
 }
 
 .project-frame-bar {
@@ -1021,7 +1021,7 @@ select:focus-visible,
   position: relative;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  background: var(--bg-surface-alt);
+  background: var(--project-image-bg, var(--bg-surface-alt));
 }
 
 .project-image picture,
@@ -1304,7 +1304,7 @@ select:focus-visible,
   padding: 3px;
   border: 1px solid var(--border-subtle);
   border-radius: 8px;
-  background: var(--bg-surface-alt);
+  background: var(--project-image-bg, var(--bg-surface-alt));
 }
 
 .viewport-toggle button {
@@ -1335,7 +1335,7 @@ select:focus-visible,
   place-items: center;
   border: 1px solid var(--border-subtle);
   border-radius: 8px;
-  background: var(--bg-surface-alt);
+  background: var(--project-image-bg, var(--bg-surface-alt));
   color: var(--text-primary);
   transition: border-color var(--motion-fast) ease, background var(--motion-fast) ease;
 }
@@ -1350,7 +1350,7 @@ select:focus-visible,
   max-height: 58dvh;
   overflow: auto;
   padding: 20px;
-  background: var(--bg-surface-alt);
+  background: var(--project-image-bg, var(--bg-surface-alt));
   display: grid;
   place-items: center;
 }
@@ -1397,6 +1397,10 @@ select:focus-visible,
 .mkt-method {
   padding-top: 96px;
   padding-bottom: 104px;
+}
+
+.theme-dev #competencias {
+  display: none;
 }
 
 .process-layout {

@@ -48,11 +48,12 @@
   --bg-page: #07070B;
   --bg-surface: #0F0D15;
   --bg-surface-alt: #0D2819;
+  --project-image-bg: #27125B;
   --bg-header: rgba(7, 7, 11, 0.88);
   --bg-overlay: rgba(3, 3, 7, 0.84);
 
   --border-subtle: rgba(167, 139, 250, 0.28);
-  --border-strong: rgba(104, 211, 145, 0.48);
+  --border-strong: rgba(182, 154, 255, 0.48);
 
   --text-primary: #F5F2FB;
   --text-secondary: #D0C8DE;
