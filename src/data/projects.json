@@ -18,21 +18,21 @@
     }
   },
   {
-    "id": "institucional-afiacao",
+    "id": "barbearia-navalha",
     "active": true,
-    "freelaTitle": "Site institucional — conceito para serviço de afiação",
-    "freelaDescription": "Molde demonstrativo para apresentar serviços, informações institucionais e formas de contato. O conteúdo é de exemplo e não representa um cliente.",
-    "freelaScopes": ["Site institucional"],
+    "freelaTitle": "Barbearia Navalha — landing page para negócios locais",
+    "freelaDescription": "Landing page responsiva para uma barbearia fictícia, com apresentação dos serviços, informações de contato e agendamento direto pelo WhatsApp.",
+    "freelaScopes": ["Página de vendas", "Site institucional"],
     "freelaScope": ["Negócio local", "Serviço"],
-    "freelaBenefits": ["Serviços organizados em páginas", "Informações institucionais fáceis de localizar", "Acesso direto aos canais de contato"],
-    "devTitle": "Institucional Afiação — molde em React e TypeScript",
-    "devDescription": "Projeto ilustrativo de um site institucional, com páginas de início, serviços, apresentação e contato. O repositório identifica o projeto como molde, não como entrega para cliente.",
-    "stacks": ["React", "TypeScript", "Vite", "Tailwind CSS", "React Router"],
-    "repoUrl": "https://github.com/danielpessoni/institucional-afiacao",
-    "deployUrl": "https://institucional-afiacao.vercel.app/",
+    "freelaBenefits": ["Serviços organizados com preços", "Informações e horário de atendimento", "Agendamento direto pelo WhatsApp"],
+    "devTitle": "Barbearia Navalha — landing page em React",
+    "devDescription": "Landing page desenvolvida durante o curso DevQuest, com componentes reutilizáveis, navegação responsiva e integrações de WhatsApp e localização.",
+    "stacks": ["React", "TypeScript", "Vite", "Tailwind CSS", "Lucide React", "React Icons"],
+    "repoUrl": "https://github.com/danielpessoni/lp-barbearia-devquest",
+    "deployUrl": "https://lp-barbearianavalha-devquest.vercel.app/",
     "images": {
-      "desktop": "/projects/Institucional%20Afia%C3%A7%C3%A3o/Institucional%20Afia%C3%A7%C3%A3o%20-%20Desktop.png",
-      "mobile": "/projects/Institucional%20Afia%C3%A7%C3%A3o/Institucional%20Afia%C3%A7%C3%A3o%20-%20Mobile.png"
+      "desktop": "/projects/Barbearia%20Navalha/Barbearia%20Navalha%20-%20Desktop.png",
+      "mobile": "/projects/Barbearia%20Navalha/Barbearia%20Navalha%20-%20Mobile.png"
     }
   },
   {
