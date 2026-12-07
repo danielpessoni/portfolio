@@ -47,8 +47,8 @@ export default function Hero({ mode, eyebrow, title, description, action }: Hero
           <img src="/portrait.png" alt="Ilustração editorial de perfil profissional" />
           <div className="portrait-scrim" aria-hidden="true" />
           <div className="portrait-caption">
-            <span>OLÁ, EU SOU</span>
-            <strong>CRIATIVIDADE EM MOVIMENTO</strong>
+            <span>OLÁ, ME CHAMO</span>
+            <strong>Daniel Pessoni</strong>
           </div>
         </div>
         <div className="hero-badge" aria-hidden="true">
