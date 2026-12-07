@@ -1,8 +1,160 @@
 import { useEffect, useRef, useState } from 'react'
+import type { ReactNode, TouchEvent } from 'react'
 import { useLocation } from 'react-router-dom'
 import Icon from './Icon'
 import Reveal from './Reveal'
 import type { Project, ProjectGalleryProps } from '../types/project'
+
+const MOBILE_PROJECT_SLIDE_WIDTH = 86
+const MOBILE_PROJECT_SLIDE_INSET = (100 - MOBILE_PROJECT_SLIDE_WIDTH) / 2
+
+interface MobileProjectCarouselProps {
+  projects: Project[]
+  renderProject: (project: Project, index: number) => ReactNode
+  getProjectTitle: (project: Project) => string
+}
+
+function MobileProjectCarousel({ projects, renderProject, getProjectTitle }: MobileProjectCarouselProps) {
+  const [slideIndex, setSlideIndex] = useState(projects.length > 1 ? 1 : 0)
+  const [transitionEnabled, setTransitionEnabled] = useState(true)
+  const touchStart = useRef<{ x: number; y: number } | null>(null)
+  const isSwiping = useRef(false)
+  const isTransitioning = useRef(false)
+  const ignoreClick = useRef(false)
+
+  const slides = projects.length > 1
+    ? [
+        { project: projects[projects.length - 1], projectIndex: projects.length - 1, isClone: true },
+        ...projects.map((project, projectIndex) => ({ project, projectIndex, isClone: false })),
+        { project: projects[0], projectIndex: 0, isClone: true },
+      ]
+    : projects.map((project, projectIndex) => ({ project, projectIndex, isClone: false }))
+
+  useEffect(() => {
+    if (transitionEnabled) return
+
+    const frame = window.requestAnimationFrame(() => {
+      setTransitionEnabled(true)
+      isTransitioning.current = false
+    })
+    return () => window.cancelAnimationFrame(frame)
+  }, [slideIndex, transitionEnabled])
+
+  function moveSlide(delta: number) {
+    if (projects.length < 2 || isTransitioning.current) return
+    isTransitioning.current = true
+    setSlideIndex((current) => current + delta)
+  }
+
+  function handleTransitionEnd() {
+    if (slideIndex === 0 || slideIndex === projects.length + 1) {
+      setTransitionEnabled(false)
+      setSlideIndex(slideIndex === 0 ? projects.length : 1)
+      return
+    }
+
+    isTransitioning.current = false
+  }
+
+  function handleTouchEnd(event: TouchEvent<HTMLDivElement>) {
+    if (!touchStart.current) return
+
+    const deltaX = event.changedTouches[0].clientX - touchStart.current.x
+    const deltaY = event.changedTouches[0].clientY - touchStart.current.y
+    touchStart.current = null
+
+    if (isSwiping.current && Math.abs(deltaX) > 48 && Math.abs(deltaX) > Math.abs(deltaY)) {
+      ignoreClick.current = true
+      moveSlide(deltaX < 0 ? 1 : -1)
+    }
+    isSwiping.current = false
+  }
+
+  if (!projects.length) return null
+
+  return (
+    <div
+      className="mobile-project-carousel"
+      role="region"
+      aria-label="Projetos"
+      aria-roledescription="carrossel"
+      tabIndex={projects.length > 1 ? 0 : undefined}
+      onKeyDown={(event) => {
+        if (event.key === 'ArrowRight') {
+          event.preventDefault()
+          moveSlide(1)
+        }
+        if (event.key === 'ArrowLeft') {
+          event.preventDefault()
+          moveSlide(-1)
+        }
+      }}
+      onTouchStart={(event) => {
+        if (projects.length < 2) return
+        touchStart.current = {
+          x: event.touches[0].clientX,
+          y: event.touches[0].clientY,
+        }
+        isSwiping.current = false
+        ignoreClick.current = false
+      }}
+      onTouchMove={(event) => {
+        if (!touchStart.current) return
+        const deltaX = event.touches[0].clientX - touchStart.current.x
+        const deltaY = event.touches[0].clientY - touchStart.current.y
+        isSwiping.current = Math.abs(deltaX) > 10 && Math.abs(deltaX) > Math.abs(deltaY)
+      }}
+      onTouchEnd={handleTouchEnd}
+      onTouchCancel={() => {
+        touchStart.current = null
+        isSwiping.current = false
+      }}
+      onClickCapture={(event) => {
+        if (!ignoreClick.current) return
+        event.preventDefault()
+        event.stopPropagation()
+        ignoreClick.current = false
+      }}
+    >
+      <div
+        className="mobile-project-carousel-track"
+        style={{
+          width: `${slides.length * MOBILE_PROJECT_SLIDE_WIDTH}%`,
+          transform: `translateX(${(
+            (MOBILE_PROJECT_SLIDE_INSET - slideIndex * MOBILE_PROJECT_SLIDE_WIDTH)
+            / (slides.length * MOBILE_PROJECT_SLIDE_WIDTH)
+          ) * 100}%)`,
+          transition: transitionEnabled ? undefined : 'none',
+        }}
+        onTransitionEnd={handleTransitionEnd}
+      >
+        {slides.map(({ project, projectIndex, isClone }) => {
+          const activeIndex = slideIndex === 0
+            ? projects.length - 1
+            : slideIndex === projects.length + 1
+              ? 0
+              : slideIndex - 1
+          const isActive = !isClone && projectIndex === activeIndex
+
+          return (
+            <div
+              className="mobile-project-slide"
+              key={`${isClone ? 'clone-' : ''}${project.id}`}
+              style={{ width: `${100 / slides.length}%` }}
+              role="group"
+              aria-roledescription="slide"
+              aria-label={getProjectTitle(project)}
+              aria-hidden={!isActive || undefined}
+              inert={!isActive}
+            >
+              {renderProject(project, projectIndex)}
+            </div>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
 
 export default function ProjectGallery({ projects, mode, activeFilter, onClearFilter }: ProjectGalleryProps) {
   const { pathname } = useLocation()
@@ -69,6 +221,98 @@ export default function ProjectGallery({ projects, mode, activeFilter, onClearFi
   }
 
   const hasFilters = Boolean(activeFilter || (mode === 'freela' && activeScope))
+  const getProjectTitle = (project: Project) => mode === 'dev' ? project.devTitle : project.freelaTitle
+
+  function renderProjectCard(project: Project, index: number) {
+    const title = getProjectTitle(project)
+    const description = mode === 'dev' ? project.devDescription : project.freelaDescription
+
+    return (
+      <article className={`project-card project-card-${index + 1}`}>
+        <div className="project-frame">
+          <div className="project-frame-bar" aria-hidden="true">
+            <div className="frame-dots">
+              <span /><span /><span />
+            </div>
+            <span className="frame-index">0{index + 1}</span>
+          </div>
+          <div className="project-image">
+            <picture>
+              <source media="(max-width: 720px)" srcSet={project.images.mobile} />
+              <img src={project.images.desktop} alt={`Prévia de ${title}`} loading="lazy" />
+            </picture>
+            <div className="project-image-actions">
+              <button
+                type="button"
+                className="image-preview-btn"
+                onClick={(event) => openPreview(project, event.currentTarget)}
+                aria-label={`Ampliar prévia de ${title}`}
+              >
+                <Icon name="expand" size={16} />
+                <span>Prévia</span>
+              </button>
+              <a
+                className="image-open"
+                href={project.deployUrl}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`Abrir demonstração de ${title}`}
+              >
+                <Icon name="arrow-up-right" size={18} />
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div className="project-info">
+          <div className="project-title-line">
+            <div>
+              <span className="project-type">
+                {mode === 'dev' ? 'DESENVOLVIMENTO WEB' : project.freelaScope?.[0] || 'PROJETO'}
+              </span>
+              <h3>{title}</h3>
+            </div>
+          </div>
+          <p>{description}</p>
+
+          {mode === 'dev' ? (
+            <div className="tag-row">
+              {project.stacks.map((stack) => (
+                <span className="tech-tag" key={stack}>{stack}</span>
+              ))}
+            </div>
+          ) : (
+            project.freelaBenefits?.length ? (
+              <ul className="benefit-list">
+                {project.freelaBenefits.map((benefit) => (
+                  <li key={benefit}>
+                    <span className="benefit-icon" aria-hidden="true">
+                      <Icon name="check" size={14} />
+                    </span>
+                    <span>{benefit}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : null
+          )}
+
+          <div className="project-links">
+            {showRepositoryLinks && (
+              <a href={project.repoUrl} target="_blank" rel="noreferrer">
+                <Icon name="code" size={14} />
+                <span>Repositório</span>
+                <Icon name="arrow-up-right" size={14} className="link-arrow" />
+              </a>
+            )}
+            <a href={project.deployUrl} target="_blank" rel="noreferrer">
+              <span>Ver projeto</span>
+              <Icon name="arrow-up-right" size={14} className="link-arrow" />
+            </a>
+          </div>
+        </div>
+      </article>
+    )
+  }
 
   return (
     <section className="projects-section section-wrap" id="projetos">
@@ -117,100 +361,21 @@ export default function ProjectGallery({ projects, mode, activeFilter, onClearFi
       </div>
 
       {visibleProjects.length > 0 ? (
-        <div className="project-grid">
-          {visibleProjects.map((project, index) => {
-            const title = mode === 'dev' ? project.devTitle : project.freelaTitle
-            const description = mode === 'dev' ? project.devDescription : project.freelaDescription
-
-            return (
+        <>
+          <div className="project-grid">
+            {visibleProjects.map((project, index) => (
               <Reveal key={project.id} delay={(index % 2) * 80}>
-                <article className={`project-card project-card-${index + 1}`}>
-                  <div className="project-frame">
-                    <div className="project-frame-bar" aria-hidden="true">
-                      <div className="frame-dots">
-                        <span /><span /><span />
-                      </div>
-                      <span className="frame-index">0{index + 1}</span>
-                    </div>
-                    <div className="project-image">
-                      <picture>
-                        <source media="(max-width: 640px)" srcSet={project.images.mobile} />
-                        <img src={project.images.desktop} alt={`Prévia de ${title}`} loading="lazy" />
-                      </picture>
-                      <div className="project-image-actions">
-                        <button
-                          type="button"
-                          className="image-preview-btn"
-                          onClick={(event) => openPreview(project, event.currentTarget)}
-                          aria-label={`Ampliar prévia de ${title}`}
-                        >
-                          <Icon name="expand" size={16} />
-                          <span>Prévia</span>
-                        </button>
-                        <a
-                          className="image-open"
-                          href={project.deployUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          aria-label={`Abrir demonstração de ${title}`}
-                        >
-                          <Icon name="arrow-up-right" size={18} />
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="project-info">
-                    <div className="project-title-line">
-                      <div>
-                        <span className="project-type">
-                          {mode === 'dev' ? 'DESENVOLVIMENTO WEB' : project.freelaScope?.[0] || 'PROJETO'}
-                        </span>
-                        <h3>{title}</h3>
-                      </div>
-                    </div>
-                    <p>{description}</p>
-
-                    {mode === 'dev' ? (
-                      <div className="tag-row">
-                        {project.stacks.map((stack) => (
-                          <span className="tech-tag" key={stack}>{stack}</span>
-                        ))}
-                      </div>
-                    ) : (
-                      project.freelaBenefits?.length ? (
-                        <ul className="benefit-list">
-                          {project.freelaBenefits.map((benefit) => (
-                            <li key={benefit}>
-                              <span className="benefit-icon" aria-hidden="true">
-                                <Icon name="check" size={14} />
-                              </span>
-                              <span>{benefit}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      ) : null
-                    )}
-
-                    <div className="project-links">
-                      {showRepositoryLinks && (
-                        <a href={project.repoUrl} target="_blank" rel="noreferrer">
-                          <Icon name="code" size={14} />
-                          <span>Repositório</span>
-                          <Icon name="arrow-up-right" size={14} className="link-arrow" />
-                        </a>
-                      )}
-                      <a href={project.deployUrl} target="_blank" rel="noreferrer">
-                        <span>Ver projeto</span>
-                        <Icon name="arrow-up-right" size={14} className="link-arrow" />
-                      </a>
-                    </div>
-                  </div>
-                </article>
+                {renderProjectCard(project, index)}
               </Reveal>
-            )
-          })}
-        </div>
+            ))}
+          </div>
+          <MobileProjectCarousel
+            key={visibleProjects.map((project) => project.id).join('|')}
+            projects={visibleProjects}
+            renderProject={renderProjectCard}
+            getProjectTitle={getProjectTitle}
+          />
+        </>
       ) : (
         <div className="empty-state">
           <span className="empty-state-icon" aria-hidden="true">
