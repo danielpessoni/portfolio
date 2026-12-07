@@ -44,7 +44,7 @@ export default function Hero({ mode, eyebrow, title, description, action }: Hero
       <div className="hero-visual hero-stagger" style={{ '--stagger-index': 2 } as CSSProperties}>
         <div className="hero-glow" aria-hidden="true" />
         <div className="portrait-frame">
-          <img src="/portrait.svg" alt="Ilustração editorial de perfil profissional" />
+          <img src="/portrait.png" alt="Ilustração editorial de perfil profissional" />
           <div className="portrait-scrim" aria-hidden="true" />
           <div className="portrait-caption">
             <span>OLÁ, EU SOU</span>

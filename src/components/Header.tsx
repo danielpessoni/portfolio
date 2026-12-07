@@ -72,8 +72,8 @@ export default function Header({ mode, homePath, switchModes, onModeChange }: He
             aria-label="Voltar ao início deste contexto"
             onClick={() => setMenuOpen(false)}
           >
-            <span className="brand-mark">d<span>.</span></span>
-            <span className="brand-name">digital<span>studio</span></span>
+            <span className="brand-mark">dp<span>.</span></span>
+            <span className="brand-name">Soluções<span>Digitais</span></span>
           </Link>
 
           <nav className="main-nav" aria-label="Navegação principal">

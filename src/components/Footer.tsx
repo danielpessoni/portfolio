@@ -27,8 +27,8 @@ export default function Footer() {
 
       <div className="footer-bottom section-wrap">
         <a className="brand" href="#top" aria-label="Voltar ao topo da página">
-          <span className="brand-mark">d<span>.</span></span>
-          <span className="brand-name">digital<span>studio</span></span>
+          <span className="brand-mark">dp<span>.</span></span>
+          <span className="brand-name">Soluções<span>Digitais</span></span>
         </a>
         <p>© {new Date().getFullYear()} — Feito com intenção.</p>
         <div className="social-links">

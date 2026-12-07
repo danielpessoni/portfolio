@@ -42,10 +42,10 @@
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-/* Dev: preto, roxo profundo e verde-floresta com realces luminosos. */
+/* Dev: roxo profundo e verde-floresta com realces luminosos. */
 [data-theme="dev"] {
   color-scheme: dark;
-  --bg-page: #07070B;
+  --bg-page: #10091F;
   --bg-surface: #0F0D15;
   --bg-surface-alt: #0D2819;
   --project-image-bg: #27125B;

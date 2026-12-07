@@ -2179,6 +2179,10 @@ select:focus-visible,
   background-size: 100% 100%, 100% 100%, 28px 28px;
 }
 
+.theme-dev .portrait-frame {
+  background: var(--project-image-bg);
+}
+
 .theme-dev .hero h1 {
   font-family: var(--font-sans);
   font-size: clamp(40px, 4.9vw, 64px);
