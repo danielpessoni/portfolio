@@ -1,7 +1,22 @@
 import Icon from './Icon'
 import Reveal from './Reveal'
+import type { Mode } from '../types/project'
+import getWhatsAppLink from '../utils/getWhatsAppLink'
 
-export default function Footer() {
+// FOOTER SOCIAL LINKS: configure quais perfis aparecem em cada página selecionada.
+const socialLinksByMode: Record<Mode, { linkedIn: boolean; gitHub: boolean }> = {
+  freela: { linkedIn: true, gitHub: false },
+  dev: { linkedIn: true, gitHub: true },
+  mkt: { linkedIn: true, gitHub: false },
+}
+
+interface FooterProps {
+  mode: Mode
+}
+
+export default function Footer({ mode }: FooterProps) {
+  const { linkedIn: showLinkedIn, gitHub: showGitHub } = socialLinksByMode[mode]
+
   return (
     <footer className="site-footer" id="contato">
       <Reveal className="footer-cta section-wrap">
@@ -11,13 +26,13 @@ export default function Footer() {
         </div>
         <a
           className="footer-contact"
-          href="https://wa.me/?text=Ol%C3%A1%2C%20quero%20conversar%20sobre%20um%20projeto."
+          href={getWhatsAppLink(mode)}
           target="_blank"
           rel="noreferrer"
         >
           <span className="footer-contact-text">
             <Icon name="message" size={18} className="footer-contact-icon" />
-            <span>Conte um pouco sobre o seu projeto</span>
+            <span>Chamar no WhatsApp</span>
           </span>
           <b aria-hidden="true">
             <Icon name="arrow-up-right" size={18} />
@@ -31,19 +46,20 @@ export default function Footer() {
           <span className="brand-name">Soluções<span>Digitais</span></span>
         </a>
         <p>© {new Date().getFullYear()} — Feito com intenção.</p>
+        {/* FOOTER SOCIAL LINKS: renderizados conforme o modo selecionado acima. */}
         <div className="social-links">
-          <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">
-            <span>LinkedIn</span>
-            <Icon name="arrow-up-right" size={13} />
-          </a>
-          <a href="https://github.com/" target="_blank" rel="noreferrer">
-            <span>GitHub</span>
-            <Icon name="arrow-up-right" size={13} />
-          </a>
-          <a href="https://www.instagram.com/" target="_blank" rel="noreferrer">
-            <span>Instagram</span>
-            <Icon name="arrow-up-right" size={13} />
-          </a>
+          {showLinkedIn && (
+            <a href="https://www.linkedin.com/in/daniel-pessoni/" target="_blank" rel="noreferrer">
+              <span>LinkedIn</span>
+              <Icon name="arrow-up-right" size={13} />
+            </a>
+          )}
+          {showGitHub && (
+            <a href="https://github.com/danielpessoni" target="_blank" rel="noreferrer">
+              <span>GitHub</span>
+              <Icon name="arrow-up-right" size={13} />
+            </a>
+          )}
         </div>
       </div>
     </footer>

@@ -53,7 +53,6 @@ export default function MktPage({ full = false, onModeChange }: MktPageProps) {
           eyebrow="ESTRATÉGIA • CONTEÚDO • PERFORMANCE"
           title="Marketing com intenção. Crescimento com direção."
           description="Estratégia digital que aproxima marcas das pessoas certas — com conteúdo relevante, mídia bem pensada e experiências que convidam à ação."
-          action="Vamos falar de estratégia"
         />
         <FilterMarquee items={focusAreas} activeFilter={activeFilter} onSelect={setActiveFilter} mode="mkt" />
 
@@ -129,7 +128,7 @@ export default function MktPage({ full = false, onModeChange }: MktPageProps) {
 
         <AboutSection />
       </main>
-      <Footer />
+      <Footer mode="mkt" />
     </div>
   )
 }

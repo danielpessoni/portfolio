@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import Icon from './Icon'
 import Reveal from './Reveal'
 import type { Project, ProjectGalleryProps } from '../types/project'
 
 export default function ProjectGallery({ projects, mode, activeFilter, onClearFilter }: ProjectGalleryProps) {
+  const { pathname } = useLocation()
+  const showRepositoryLinks = pathname === '/dev' && mode === 'dev'
   const [activeScope, setActiveScope] = useState('')
   const [previewProject, setPreviewProject] = useState<Project | null>(null)
   const [previewViewport, setPreviewViewport] = useState<'desktop' | 'mobile'>('desktop')
@@ -190,7 +193,7 @@ export default function ProjectGallery({ projects, mode, activeFilter, onClearFi
                     )}
 
                     <div className="project-links">
-                      {mode === 'dev' && (
+                      {showRepositoryLinks && (
                         <a href={project.repoUrl} target="_blank" rel="noreferrer">
                           <Icon name="code" size={14} />
                           <span>Repositório</span>
@@ -293,7 +296,7 @@ export default function ProjectGallery({ projects, mode, activeFilter, onClearFi
             <div className="preview-modal-footer">
               <p>{mode === 'dev' ? previewProject.devDescription : previewProject.freelaDescription}</p>
               <div className="preview-modal-links">
-                {mode === 'dev' && (
+                {showRepositoryLinks && (
                   <a className="button button-quiet" href={previewProject.repoUrl} target="_blank" rel="noreferrer">
                     <Icon name="code" size={15} />
                     <span>Repositório</span>

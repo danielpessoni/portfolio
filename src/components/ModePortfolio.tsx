@@ -22,13 +22,11 @@ const heroCopy = {
     eyebrow: 'ESTRATÉGIA DIGITAL • DESIGN • DESENVOLVIMENTO',
     title: 'Seu próximo passo digital começa com uma boa ideia.',
     description: 'Crio experiências digitais claras e envolventes para marcas que querem crescer, se conectar e fazer acontecer.',
-    action: 'Vamos conversar',
   },
   dev: {
     eyebrow: 'FRONTEND DEVELOPER • CREATIVE TECHNOLOGIST',
     title: 'Interfaces que parecem simples. Porque foram pensadas em cada detalhe.',
     description: 'Desenvolvimento web com boas decisões de arquitetura, atenção à experiência e código que acompanha a evolução do produto.',
-    action: 'Iniciar um projeto',
   },
 }
 
@@ -60,7 +58,7 @@ export default function ModePortfolio({ mode, homePath, switchModes, onModeChang
         {complement}
         <AboutSection />
       </main>
-      <Footer />
+      <Footer mode={mode} />
     </div>
   )
 }

@@ -3,6 +3,7 @@ import Icon from '../components/Icon'
 import ModePortfolio from '../components/ModePortfolio'
 import Reveal from '../components/Reveal'
 import type { Project } from '../types/project'
+import getWhatsAppLink from '../utils/getWhatsAppLink'
 
 interface FreelaPageProps {
   projects: Project[]
@@ -38,8 +39,8 @@ export function FreelaComplement() {
             <span className="eyebrow">PARCERIA DE VERDADE</span>
             <h3>Seu negócio no centro de cada decisão.</h3>
             <p>Estratégia, design e desenvolvimento trabalham juntos para criar algo útil para você e para quem você atende.</p>
-            <a href="#contato">
-              <span>Vamos conversar</span>
+            <a href={getWhatsAppLink('freela')} target="_blank" rel="noreferrer">
+              <span>Chamar no WhatsApp</span>
               <Icon name="arrow-up-right" size={16} className="link-arrow" />
             </a>
           </div>

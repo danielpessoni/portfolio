@@ -1,13 +1,13 @@
 import type { CSSProperties } from 'react'
 import Button from './Button'
 import Icon from './Icon'
+import getWhatsAppLink from '../utils/getWhatsAppLink'
 
 interface HeroProps {
   mode: 'freela' | 'dev' | 'mkt'
   eyebrow: string
   title: string
   description: string
-  action: string
 }
 
 const badgeByMode = {
@@ -16,7 +16,7 @@ const badgeByMode = {
   mkt: { label: 'DIREÇÃO', title: 'Conteúdo que gera ação' },
 }
 
-export default function Hero({ mode, eyebrow, title, description, action }: HeroProps) {
+export default function Hero({ mode, eyebrow, title, description }: HeroProps) {
   const badge = badgeByMode[mode]
 
   return (
@@ -29,7 +29,7 @@ export default function Hero({ mode, eyebrow, title, description, action }: Hero
         <h1 className="hero-stagger" style={{ '--stagger-index': 1 } as CSSProperties}>{title}</h1>
         <p className="hero-lead hero-stagger" style={{ '--stagger-index': 2 } as CSSProperties}>{description}</p>
         <div className="hero-actions hero-stagger" style={{ '--stagger-index': 3 } as CSSProperties}>
-          <Button href="#contato">{action}</Button>
+          <Button href={getWhatsAppLink(mode)} target="_blank" rel="noreferrer">Chamar no WhatsApp</Button>
           <a className="text-link" href="#projetos">
             <span>{mode === 'mkt' ? 'Ver formações' : 'Conheça meu trabalho'}</span>
             <Icon name="arrow-down" size={15} className="text-link-icon" />

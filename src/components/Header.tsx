@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Icon from './Icon'
 import type { Mode } from '../types/project'
+import getWhatsAppLink from '../utils/getWhatsAppLink'
 
 interface HeaderProps {
   mode: Mode
@@ -101,12 +102,12 @@ export default function Header({ mode, homePath, switchModes, onModeChange }: He
 
           <a
             className="header-cta"
-            href="https://wa.me/?text=Ol%C3%A1%2C%20vamos%20conversar%20sobre%20um%20projeto%3F"
+            href={getWhatsAppLink(mode)}
             target="_blank"
             rel="noreferrer"
-            aria-label="Vamos conversar no WhatsApp"
+            aria-label="Chamar no WhatsApp"
           >
-            <span>Vamos conversar</span>
+            <span>Chamar no WhatsApp</span>
             <Icon name="arrow-up-right" size={15} className="header-cta-icon" />
           </a>
 
