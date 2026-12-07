@@ -54,6 +54,24 @@
     }
   },
   {
+    "id": "oficina-do-luis",
+    "active": true,
+    "freelaTitle": "Oficina do Luis — landing page para negócio local",
+    "freelaDescription": "Template demonstrativo inspirado em um negócio real de afiação, mas anonimizado, sem exibir o nome da oficina, dados de contato ou endereço. A página conduz o visitante do primeiro CTA às informações sobre diferenciais, processo e dúvidas frequentes, incentivando o contato pelo WhatsApp ou a visita à oficina.",
+    "freelaScopes": ["Página de vendas", "Site institucional"],
+    "freelaScope": ["Serviço", "Negócio local"],
+    "freelaBenefits": ["Contato pelo WhatsApp disponível desde o início", "Comparativo e etapas do serviço explicam os diferenciais", "FAQ e informações da oficina ajudam a esclarecer dúvidas"],
+    "devTitle": "Oficina do Luis — landing page com funil de vendas",
+    "devDescription": "Projeto independente criado para planejar a jornada de compra antes do código. A página apresenta chamadas para o WhatsApp desde o início e distribui provas de autoridade, comparativo do serviço, etapas do processo e respostas a objeções ao longo da navegação. É um template demonstrativo inspirado em um negócio real, sem exibir o nome da oficina, dados de contato ou endereço.",
+    "stacks": ["HTML5", "CSS3", "JavaScript", "Google Fonts", "Material Symbols"],
+    "repoUrl": "https://github.com/danielpessoni/oficina-do-luis",
+    "deployUrl": "https://danielpessoni.github.io/oficina-do-luis/",
+    "images": {
+      "desktop": "/projects/Oficina%20do%20Luis/Capa%20-%20Desktop.png",
+      "mobile": "/projects/Oficina%20do%20Luis/Capa%20-%20Mobile.png"
+    }
+  },
+  {
     "id": "studio-aura",
     "active": true,
     "freelaTitle": "Studio Aura — conceito para interiores",
