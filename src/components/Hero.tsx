@@ -59,8 +59,6 @@ export default function Hero({ mode, eyebrow, title, description }: HeroProps) {
           </div>
         </div>
       </div>
-
-      <div className="hero-index" aria-hidden="true"><span>01</span> / 04</div>
     </section>
   )
 }
