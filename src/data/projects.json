@@ -90,6 +90,24 @@
     }
   },
   {
+    "id": "helena-martins-advocacia",
+    "active": true,
+    "freelaTitle": "Helena Martins — template de escritórios de advocacia",
+    "freelaDescription": "Template institucional conceitual para um escritório de advocacia, com apresentação das áreas de atuação, processo de atendimento e canais de contato. O escritório e os dados exibidos são ilustrativos, sem representar um cliente real.",
+    "freelaScopes": ["Site institucional", "Página de vendas"],
+    "freelaScope": ["Serviço"],
+    "freelaBenefits": ["Áreas de atuação organizadas", "Fluxo de atendimento claro", "Contato e agendamento em destaque"],
+    "devTitle": "Helena Martins — template institucional de advocacia",
+    "devDescription": "Template responsivo desenvolvido em HTML, CSS e JavaScript para representar visualmente um escritório de advocacia. Inclui navegação mobile, filtros de áreas de atuação, seções institucionais e chamadas para agendamento.",
+    "stacks": ["HTML5", "CSS3", "JavaScript"],
+    "repoUrl": "https://github.com/danielpessoni/advocacia-template-autoral",
+    "deployUrl": "https://danielpessoni.github.io/advocacia-template-autoral/",
+    "images": {
+      "desktop": "/projects/Helena%20Martins%20-%20Advocacia/Helena%20Martins%20-%20Desktop.png",
+      "mobile": "/projects/Helena%20Martins%20-%20Advocacia/Helena%20Martins%20-%20Mobile.png"
+    }
+  },
+  {
     "id": "syntaxwear",
     "active": true,
     "freelaTitle": "SyntaxWear — loja virtual conceitual",
